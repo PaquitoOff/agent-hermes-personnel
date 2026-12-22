@@ -24,5 +24,4 @@
 
 ## À venir
 
-- Une skill représentative publiée (objectif, entrées, fonctionnement, limites)
-- Section « Difficultés rencontrées et solutions apportées »
+- (aucune étape prioritaire restante)

@@ -1,0 +1,4 @@
+# Dépendances des scripts publics.
+# typesafe-sdk n'est nécessaire que pour jev_route.py (routage via OpenRouter).
+# roblox_mcp.py et audit-homelab.sh n'utilisent que la stdlib / les outils système.
+typesafe-sdk

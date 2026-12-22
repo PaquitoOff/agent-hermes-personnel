@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  lint:
+  tests:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout du dépôt
@@ -22,8 +22,11 @@ jobs:
         run: |
           bash -n scripts/audit-homelab.sh && echo "✅ audit-homelab.sh OK"
 
-      - name: Vérifier que le README existe et est lisible
-        run: test -f README.md && echo "✅ README présent"
+      - name: Tests unitaires jev_route (sans réseau, sans clé API)
+        run: python3 tests/test_jev_route.py
+
+      - name: Tests unitaires roblox_mcp (sans SSH)
+        run: python3 tests/test_roblox_mcp.py
 
       - name: Vérifier qu'aucun secret n'est publié
         run: |

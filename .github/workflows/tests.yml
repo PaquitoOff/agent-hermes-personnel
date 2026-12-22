@@ -22,6 +22,7 @@ jobs:
         run: |
           bash -n scripts/audit-homelab.sh && echo "✅ audit-homelab.sh OK"
           bash -n scripts/monitor-homelab.sh && echo "✅ monitor-homelab.sh OK"
+          bash -n scripts/bilan-mensuel.sh && echo "✅ bilan-mensuel.sh OK"
 
       - name: Tests unitaires jev_route (sans réseau, sans clé API)
         run: python3 tests/test_jev_route.py

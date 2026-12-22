@@ -24,6 +24,5 @@
 
 ## À venir
 
-- Schéma de fonctionnement détaillé du trajet d'une demande
-- Preuves de fonctionnement anonymisées (workflow CI, rapport de monitoring, tâche cron)
+- Une skill représentative publiée (objectif, entrées, fonctionnement, limites)
 - Section « Difficultés rencontrées et solutions apportées »

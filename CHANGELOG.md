@@ -24,7 +24,6 @@
 
 ## À venir
 
-- Fonction de nettoyage des rapports d'audit avant publication (anonymisation interfaces réseau, ports, processus)
-- gitleaks dans la CI pour un scan de secrets plus complet
-- Monitoring 24/7 documenté des services
-- Bilan mensuel automatisé de l'agent
+- Schéma de fonctionnement détaillé du trajet d'une demande
+- Preuves de fonctionnement anonymisées (workflow CI, rapport de monitoring, tâche cron)
+- Section « Difficultés rencontrées et solutions apportées »

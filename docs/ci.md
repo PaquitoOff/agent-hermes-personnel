@@ -14,15 +14,14 @@
 
 Un ❌ rouge apparaît sur la page du dépôt et dans le commit. Le détail est visible dans l'onglet **Actions** → clic sur le run → job `lint`. Chaque étape affiche sa sortie complète.
 
-## Limites connues du scan de secrets
+## Scan de secrets dans la CI
 
-La détection par motifs est un **filet de sécurité, pas une garantie** :
+Le workflow inclut deux couches de protection :
 
-- elle attrape les adresses IP de type mesh VPN et les identifiants/clés évidents ;
-- elle **ne reconnaît pas** une clé collée dans un fichier avec un autre nom, dans une image, ou un format inattendu ;
-- la vraie protection reste la séparation public/privé (aucun fichier de config réel n'est commité) et la relecture avant chaque push.
+1. **Scan par motifs** — recherche d'adresses IP privées, de mots de passe et de clés API en clair (le dossier `.github` est exclu car le workflow contient lui-même le motif d'exemple).
+2. **Gitleaks** — étape `gitleaks/gitleaks-action@v2` avec règles personnalisées (`gitleaks.toml`) pour détecter IP privées, clés API et mots de passe hardcodés.
 
-Pour une protection plus forte, voir les outils dédiés (ex. gitleaks) — envisagé dans le CHANGELOG.
+Ces deux scans se complètent : le grep attrape les motifs évidents, gitleaks ajoute un scan plus complet de l'historique et des fichiers.
 
 ## Badge
 

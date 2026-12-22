@@ -123,3 +123,4 @@ has tailscale && tailscale status 2>&1 | head -15
 
 if [ -n "$SUDO_USER" ]; then chown "$SUDO_USER" "$OUT"; fi
 echo "Rapport écrit : $(pwd)/$OUT"
+anonymize "$OUT"

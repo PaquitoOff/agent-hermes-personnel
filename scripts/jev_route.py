@@ -13,7 +13,7 @@ Comportement:
     - En cas de réponse invalide ou de faible confiance, retombe sur free-agent
       (profil généraliste) et l'indique sur stderr.
 Code de sortie:
-    0 = routage effectué, 1 = erreur fatale (le profil de secours est affiché quand même).
+    0 = routage effectué (y compris sur le profil de secours), 1 = erreur fatale (pas de clé API, pas d'argument).
 """
 
 import os

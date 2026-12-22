@@ -8,11 +8,11 @@ Un agent IA personnel déployé en continu sur mon NAS, piloté depuis Discord, 
 
 ## Qu'est-ce que c'est ?
 
-Un agent autonome ([Hermes Agent](https://hermes-agent.nousresearch.com/docs), Nous Research) qui tourne 24/7 sur mon NAS et me parle principalement via Discord. Il peut :
+Un agent autonome ([Hermes Agent](https://hermes-agent.nousresearch.com/docs), Nous Research) qui tourne 24/7 sur mon NAS et me parle principalement via Discord (et Telegram en complément). Il peut :
 
 - 💬 répondre à des questions, rechercher sur le web, résumer des sujets
 - 🔧 exécuter des commandes sur mes appareils (PC, téléphone) via SSH/Tailscale
-- ⏰ lancer des tâches planifiées et me notifier sur Discord
+- ⏰ lance des tâches planifiées et me notifie sur Discord et Telegram
 - 🗂️ se souvenir des choses dans un vault Obsidian (mémoire longue)
 - 🎮 contrôler Roblox Studio à distance via MCP pour des projets de jeu
 - 🛠️ gérer ses propres compétences ("skills") que j'ai écrites moi-même

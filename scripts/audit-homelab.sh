@@ -15,6 +15,21 @@ asuser() { # exécute en tant qu'utilisateur normal (pm2, docker rootless…)
   if [ -n "$SUDO_USER" ]; then sudo -u "$SUDO_USER" -H "$@" 2>&1; else "$@" 2>&1; fi
 }
 
+anonymize() { # remplace les données sensibles par des placeholders génériques
+  local src="$1"
+  local dst="${src%.txt}-anon.txt"
+  local user="${SUDO_USER:-$(whoami 2>/dev/null || echo user)}"
+  sed \
+    -e "s/$HOST/machine/g" \
+    -e "s/$user/user/g" \
+    -e 's/\b\(127\.0\.0\.1\|0\.0\.0\.0\|255\.255\.255\.255\)\b/&/g' \
+    -e 's/[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}/IP.X.X.X/g' \
+    -e 's/[0-9a-fA-F]\{2\}:[0-9a-fA-F]\{2\}:[0-9a-fA-F]\{2\}:[0-9a-fA-F]\{2\}:[0-9a-fA-F]\{2\}:[0-9a-fA-F]\{2\}/AA:BB:CC:DD:EE:FF/g' \
+    -e "s|/home/[^ /]*|/home/user|g" \
+    "$src" > "$dst" 2>/dev/null || true
+  echo "Rapport anonymisé : $(pwd)/$dst"
+}
+
 {
 sec "SYSTEME"
 date

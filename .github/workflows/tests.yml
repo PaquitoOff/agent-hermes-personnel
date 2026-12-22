@@ -30,9 +30,15 @@ jobs:
 
       - name: Vérifier qu'aucun secret n'est publié
         run: |
-          if grep -riE "100\.[0-9]+\.[0-9]+\.[0-9]+|password=|api_key=.*[a-z0-9]{20}" --exclude-dir=.github . ; then
+          if grep -riE "100\.[0-9]+\.[0-9]+\.[0-9]+|password=|api_key=.*[a-z0-9]{20}" --exclude-dir=.github --exclude=gitleaks.toml . ; then
             echo "❌ Secret potentiel détecté"
             exit 1
           else
             echo "✅ Aucun secret détecté"
           fi
+
+      - name: Scan de secrets avec gitleaks (complémentaire au grep)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: gitleaks.toml

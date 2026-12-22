@@ -1,0 +1,35 @@
+name: Tests et vérification des scripts
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Vérifier la syntaxe des scripts Python
+        run: |
+          python3 -m py_compile scripts/jev_route.py && echo "✅ jev_route.py OK"
+          python3 -m py_compile scripts/roblox_mcp.py && echo "✅ roblox_mcp.py OK"
+
+      - name: Vérifier la syntaxe des scripts Bash
+        run: |
+          bash -n scripts/audit-homelab.sh && echo "✅ audit-homelab.sh OK"
+
+      - name: Vérifier que le README existe et est lisible
+        run: test -f README.md && echo "✅ README présent"
+
+      - name: Vérifier qu'aucun secret n'est publié
+        run: |
+          if grep -riE "100\.[0-9]+\.[0-9]+\.[0-9]+|password=|api_key=.*[a-z0-9]{20}" . ; then
+            echo "❌ Secret potentiel détecté"
+            exit 1
+          else
+            echo "✅ Aucun secret détecté"
+          fi

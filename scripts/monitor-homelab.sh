@@ -65,10 +65,19 @@ check_hermes() {
 }
 
 check_dashboard() {
+  # Le dashboard peut écouter sur 127.0.0.1 OU sur l'IP Tailscale (pas les deux).
+  # On teste localhost, puis l'IP Tailscale si localhost échoue.
   if command -v curl >/dev/null 2>&1; then
-    if curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:9119" 2>/dev/null | grep -qE "200|301|302|401"; then
-      log "✅ Dashboard web : répond sur le port 9119"
-    else
+    local ok=0
+    for host in 127.0.0.1 "$(tailscale ip -4 2>/dev/null | head -1)"; do
+      [ -z "$host" ] && continue
+      if curl -s -o /dev/null -w "%{http_code}" "http://${host}:9119" 2>/dev/null | grep -qE "200|301|302|401"; then
+        log "✅ Dashboard web : répond sur le port 9119 (${host})"
+        ok=1
+        break
+      fi
+    done
+    if [ "$ok" -eq 0 ]; then
       log "❌ Dashboard web : ne répond pas sur le port 9119"
       alerte_discord "Le dashboard Hermes (port 9119) ne répond pas"
     fi
